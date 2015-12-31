@@ -21,9 +21,7 @@ if BetterLightFX then
             coroutine.yield()
             self._ran_once = true
         end})
-    LocalizationManager:add_localized_strings( {
-        ["BLFXevent_Bleedout"] = "Bleedout",
-    } )
+    LocalizationManager:add_localized_strings({["BLFXevent_Bleedout"] = "Bleedout"})
 end
 ```
 
@@ -86,9 +84,7 @@ Since you can define your own event function, you can create practically any lig
 
 And finally, you have to add localization for your event. This is done through BLT's standard localization manager.
 ```lua
-LocalizationManager:add_localized_strings( {
-    ["BLFXevent_Bleedout"] = "Bleedout",
-} )
+LocalizationManager:add_localized_strings({["BLFXevent_Bleedout"] = "Bleedout"})
 ```
 For your event, ensure that localization key is of format `BLFXevent_{event name}` so it can be recognized in the BetterLightFX Event Settings.
 
