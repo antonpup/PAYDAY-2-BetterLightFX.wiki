@@ -1,7 +1,7 @@
 BetterLightFX is designed to be as mobile as possible. Here's a quick guide on how to implement BetterLightFX support into your mod.
 
 ## Registering events
-First, you must register events with `BetterLightFX:RegisterEvent(name_id, {priority, enabled, blend, loop, options, function}, override)`. While registering events, you need to specify an id for your event, specify its parameters such as: priority, whether or not it is supposed to loop, options, an event function, and finally if you wish to override an existing event, then you need to pass override as true as well.
+First, you must register events with `BetterLightFX:RegisterEvent(name_id, {priority, enabled, blend, loop, ..., options, function}, override)`. While registering events, you need to specify an id for your event, specify its parameters such as: priority, whether or not it is supposed to loop, options, an event function, and finally if you wish to override an existing event, then you need to pass override as true as well.
 
 ### Example code:
 ```lua
@@ -21,6 +21,9 @@ if BetterLightFX then
             coroutine.yield()
             self._ran_once = true
         end})
+    LocalizationManager:add_localized_strings( {
+        ["BLFXevent_Bleedout"] = "Bleedout",
+    } )
 end
 ```
 
@@ -80,6 +83,14 @@ Since you can define your own event function, you can create practically any lig
 * Since run function is used with coroutines, you can use `coroutine.yield()` to wait a small amount of time. It will also return a number of seconds yeilded.
 * You can also use `BetterLightFX:wait(time)` to wait a specific amount of time (in seconds).
 * Please note, if you are going to use `while true do ... end` loop inside the event function, please be sure to include either a `coroutine.yield()` or a `BetterLightFX:wait(time)` to allow for other game code to run.
+
+And finally, you have to add localization for your event. This is done through BLT's standard localization manager.
+```lua
+LocalizationManager:add_localized_strings( {
+    ["BLFXevent_Bleedout"] = "Bleedout",
+} )
+```
+For your event, ensure that localization key is of format `BLFXevent_{event name}` so it can be recognized in the BetterLightFX Event Settings.
 
 For additional event samples, please take a look at [BetterLightFX.lua](https://github.com/antonpup/PAYDAY-2-BetterLightFX/blob/master/mods/BetterLightFX/BetterLightFX.lua) function "BetterLightFX:InitEvents()"
 
